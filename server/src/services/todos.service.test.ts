@@ -80,4 +80,16 @@ describe('todosService', () => {
     const feed = activityService.list({ todoId: 'todo_a', limit: 10 });
     expect(feed[0]?.action).toBe('deleted');
   });
+
+  it('matches todos by title case-insensitively', () => {
+    const { todos } = todosService.list({
+      q: 'FIXTURE',
+      sort: 'createdAt',
+      page: 1,
+      pageSize: 10,
+    });
+    expect(todos.map((t) => t.id)).toEqual(
+      expect.arrayContaining(['todo_a', 'todo_b', 'todo_c']),
+    );
+  });
 });
